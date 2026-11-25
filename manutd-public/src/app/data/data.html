@@ -1,0 +1,93 @@
+<div class="row banner mb-4">
+  <div class="col-12">
+    <h1 class="h2 mb-1">{{ title() }}</h1>
+    <p class="text-body-secondary mb-0">{{ strapline() }}</p>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col-12">
+    <h2 class="h3 mb-1">Players</h2>
+    <p class="text-body-secondary mb-0">{{ players.length }} players from GET /api/players</p>
+  </div>
+</div>
+
+<div class="row mb-5">
+  <div class="col-12">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 squad-table text-center">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col" class="text-start">Player</th>
+            <th scope="col">Position</th>
+            <th scope="col">Age</th>
+            <th scope="col">Country</th>
+            <th scope="col">Goals</th>
+            <th scope="col">Assists</th>
+            <th scope="col">Yellow Cards</th>
+            <th scope="col">Red Cards</th>
+            <th scope="col">Min Played</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (player of players; track player._id) {
+            <tr>
+              <th scope="row">{{ player.number }}</th>
+              <td class="text-start">
+                <a class="fw-semibold text-nowrap" href="/stats/{{ player._id }}">{{ player.name }}</a>
+              </td>
+              <td>{{ player.position }}</td>
+              <td>{{ player.age }}</td>
+              <td>
+                <img class="player-flag" src="{{ player.flag.src }}" alt="{{ player.flag.name }}" title="{{ player.flag.name }}" width="30" height="21">
+              </td>
+              <td>{{ player.stats.goals }}</td>
+              <td>{{ player.stats.assists }}</td>
+              <td>{{ player.stats.yellowCards }}</td>
+              <td>{{ player.stats.redCards }}</td>
+              <td>{{ player.stats.minutesPlayed }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col-12">
+    <h2 class="h3 mb-1">Staff</h2>
+    <p class="text-body-secondary mb-0">{{ staff.length }} staff from GET /api/staff</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 squad-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Role</th>
+            <th scope="col">Country</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (member of staff; track member._id) {
+            <tr>
+              <td class="fw-semibold">{{ member.name }}</td>
+              <td>{{ member.role }}</td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <img class="player-flag" src="{{ member.flag.src }}" alt="" width="30" height="21">
+                  <small>{{ member.flag.name }}</small>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
