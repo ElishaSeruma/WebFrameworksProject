@@ -13,6 +13,7 @@ router.post('/login', ctrlUsers.doLogin);
 router.get('/stats',ctrlPlayers.squadStats);
 router.get('/stats/:playerid', ctrlPlayers.playerInfo);
 router.get('/about', ctrlOthers.about);
+router.get('/data', ctrlOthers.data);
 module.exports = router;
 
 
