@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+// version 9 (needed for Mongoose 9) exports the plugin as .default
+const passportLocalMongoose = require('passport-local-mongoose').default;
 
 const userSchema = new mongoose.Schema({
     firstName: {
@@ -17,9 +19,11 @@ const userSchema = new mongoose.Schema({
         unique: true
     },
     password: {
-        type: String,
-        required: true
+        type: String
     }
 });
+
+// passport-local-mongoose stores a hash and salt instead of the plain password
+userSchema.plugin(passportLocalMongoose);
 
 mongoose.model('User', userSchema);
