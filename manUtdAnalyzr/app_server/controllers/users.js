@@ -1,4 +1,7 @@
 const axios = require('axios');
+const passport = require('passport');
+const mongoose = require('mongoose');
+const User = mongoose.model('User');
 
 const apiOptions = {
   server : 'http://localhost:3009'
@@ -11,6 +14,7 @@ if (process.env.NODE_ENV === 'production') {
 const _renderRegister = function (req, res, players) {
   res.render('register', {
     title: 'Register | Stats Analyzr',
+    error: req.flash('error'),
     pageHeader: {
       kicker: "Let's get you started",
       title: 'Welcome to Manchester United 26/27 Stats Analyzr'
@@ -61,6 +65,8 @@ const register = async function (req, res) {
 const login = function (req, res) {
   res.render('login', {
     title: 'Login Stats Analyzr',
+    user: req.user,
+    error: req.flash('error'),
     pageHeader: {
       kicker: 'Login to your account',
       title: 'Welcome to Manchester United 26/27 Stats Analyzr'
@@ -86,73 +92,37 @@ const login = function (req, res) {
   });
 };
 
-/* POST register form */
+/* POST register form (Passport) */
 const doRegister = async function (req, res) {
-  const url = apiOptions.server + '/api/users/register';
-
-  const postData = {
-    firstName: req.body.firstName,
-    lastName: req.body.lastName,
-    age: parseInt(req.body.age),
-    favouritePlayer: req.body.favouritePlayer,
-    username: req.body.username,
-    password: req.body.password
-  };
-
   try {
-    const response = await axios.post(url, postData);
-
-    if (response.status === 201) {
-      res.redirect('/login');
-    } else {
-      res.status(response.status).render('error', {
-        message: 'Error creating account',
-        error: response.data
-      });
-    }
-  } catch (err) {
-    const status = err.response ? err.response.status : 500;
-    const errorBody = err.response ? err.response.data : { message: err.message };
-    res.status(status).render('error', {
-      message: 'Error creating account',
-      error: errorBody
+    const user = new User({
+      firstName: req.body.firstName,
+      lastName: req.body.lastName,
+      age: parseInt(req.body.age),
+      favouritePlayer: req.body.favouritePlayer,
+      username: req.body.username
     });
+    await User.register(user, req.body.password);
+    passport.authenticate('local')(req, res, () => {
+      res.redirect('/stats');
+    });
+  } catch (err) {
+    req.flash('error', err.message);
+    res.redirect('/register');
   }
 };
 
-/* POST login form */
-const doLogin = async function (req, res) {
-  const url = apiOptions.server + '/api/users/login';
-
-  const postData = {
-    username: req.body.username,
-    password: req.body.password
-  };
-
-  try {
-    const response = await axios.post(url, postData);
-
-    if (response.status === 200) {
-      res.redirect('/stats');
-    } else {
-      res.status(response.status).render('error', {
-        message: 'Login failed',
-        error: response.data
-      });
-    }
-  } catch (err) {
-    const status = err.response ? err.response.status : 500;
-    const errorBody = err.response ? err.response.data : { message: err.message };
-    res.status(status).render('error', {
-      message: 'Login failed',
-      error: errorBody
-    });
-  }
+/* GET logout */
+const logout = function (req, res, next) {
+  req.logout(err => {
+    if (err) return next(err);
+    res.redirect('/');
+  });
 };
 
 module.exports = {
   register,
   login,
   doRegister,
-  doLogin
+  logout
 };
