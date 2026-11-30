@@ -10,6 +10,8 @@ block content
         .card-body.p-4.p-lg-5
           small.text-body-secondary= pageHeader.kicker
           h1.h4.mt-1.mb-4= pageHeader.title
+          if error && error.length > 0
+            .alert.alert-danger(role='alert')= error
           form(action=form.action, method=form.method)
             .row.g-3.mb-3
               each field in form.fields
