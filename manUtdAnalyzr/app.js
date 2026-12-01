@@ -37,9 +37,9 @@ app.use(flash());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'app_public')));
 
-// Allow requests from the Angular development server and from Express itself
+// Allow requests from the Angular development server, from Express itself, and from the HTTPS site (SSL lab)
 app.use('/api', cors({
-  origin: ['http://localhost:4200', 'http://localhost:3009'],
+  origin: ['http://localhost:4200', 'http://localhost:3009', 'https://localhost'],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Origin', 'X-Requested-With', 'Content-Type', 'Accept']
 }));

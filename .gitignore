@@ -14,3 +14,6 @@ week7-plan.md
 env.example
 
 report notes.md
+
+# SSL certificate and private key (SSL lab) - never commit the private key
+sslcert/
