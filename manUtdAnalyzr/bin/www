@@ -12,7 +12,7 @@ var http = require('http');
  * Get port from environment and store in Express.
  */
 
-var port = normalizePort(process.env.PORT || '3009');
+var port = normalizePort(process.env.PORT || '3000');
 app.set('port', port);
 
 /**
@@ -31,7 +31,7 @@ server.on('listening', onListening);
 
 /**
  * Create HTTPS server (SSL lab).
- * http://localhost:3009 stays unsecured, https://localhost:443 is secured.
+ * http://localhost:3000 stays unsecured, https://localhost:443 is secured.
  * Only on this computer: Render already serves the site over HTTPS with
  * its own certificate, and the private key is never uploaded there.
  */

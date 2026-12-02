@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
 const User = mongoose.model('User');
 
 const apiOptions = {
-  server : 'http://localhost:3009'
+  server : 'http://localhost:3000'
 };
 if (process.env.NODE_ENV === 'production') {
   apiOptions.server = 'https://webframeworksproject-nqn2.onrender.com';
