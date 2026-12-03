@@ -6,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 // Same idea as apiOptions in the Express controllers:
 // use the local server when running on this computer, otherwise the Render URL
 const apiOptions = {
-  server: 'http://localhost:3009'
+  server: 'http://localhost:3000'
 };
 if (window.location.hostname !== 'localhost') {
   apiOptions.server = 'https://webframeworksproject-nqn2.onrender.com';
